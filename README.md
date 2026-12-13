@@ -1,12 +1,22 @@
-<img src="assets/icon-only.png" alt="Digiwall icon" width="110" align="middle">
+<div align="center">
+
+<img src="assets/icon-only.png" alt="Digiwall icon" width="120">
 
 # Digiwall
 
 **Your private files, sealed in a password-protected ZIP.**
 
-An offline Android app that locks photos, videos, music and fonts with AES-256. No account, no ads, no trackers.
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Encryption](https://img.shields.io/badge/Encryption-AES--256-6750A4)
+![Offline](https://img.shields.io/badge/Works-Offline-0F6B4F)
+![Capacitor](https://img.shields.io/badge/Capacitor-7-119EFF?logo=capacitor&logoColor=white)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-`Version 2.7.0` · `Android` · `MIT License`
+An offline Android app that locks photos, videos, music and fonts.<br>
+No account, no ads, no trackers.
+
+</div>
 
 ---
 
@@ -60,13 +70,15 @@ cd android && ./gradlew assembleDebug
 
 ---
 
+<div align="center">
+
 ## Developer
 
-<img src="www/developer.jpg" alt="Pushpam Kumar" width="90" align="middle">
+<img src="www/developer.jpg" alt="Pushpam Kumar" width="100">
 
 **Pushpam Kumar**<br>
 [Email](mailto:pushpam010203@gmail.com) · [Instagram](https://instagram.com/realpushpam) · [X](https://x.com/realpushpam)
 
-<br clear="left">
-
 Released under the [MIT License](LICENSE).
+
+</div>
