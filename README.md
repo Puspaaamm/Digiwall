@@ -19,6 +19,47 @@ No account, no ads, no trackers.
 </div>
 
 ---
+## Supported files
+
+**76 extensions** across images, audio, video and fonts.
+
+<details>
+<summary><b>Images (27)</b></summary>
+
+<br>
+
+`.ai` `.arw` `.avif` `.bmp` `.cr2` `.cr3` `.dng` `.eps` `.gif` `.heic` `.heif` `.ico` `.jpeg` `.jpg` `.nef` `.orf` `.pef` `.png` `.psd` `.raw` `.rw2` `.sr2` `.svg` `.tif` `.tiff` `.webp` `.xcf`
+
+</details>
+
+<details>
+<summary><b>Audio (19)</b></summary>
+
+<br>
+
+`.aac` `.ac3` `.aif` `.aiff` `.alac` `.amr` `.ape` `.dsd` `.flac` `.m4a` `.m4b` `.mp3` `.oga` `.ogg` `.opus` `.pcm` `.wav` `.wma` `.wv`
+
+</details>
+
+<details>
+<summary><b>Video (20)</b></summary>
+
+<br>
+
+`.3g2` `.3gp` `.avi` `.braw` `.flv` `.m2ts` `.m4v` `.mkv` `.mov` `.mp4` `.mpeg` `.mpg` `.mts` `.mxf` `.ogv` `.r3d` `.ts` `.vob` `.webm` `.wmv`
+
+</details>
+
+<details>
+<summary><b>Fonts (10)</b></summary>
+
+<br>
+
+`.afm` `.dfont` `.eot` `.otf` `.pfb` `.pfm` `.ttc` `.ttf` `.woff` `.woff2`
+
+</details>
+
+Files with other extensions are also accepted if your phone reports them as image, audio, video or font. All other files are skipped.
 
 ## Lock and unlock
 
