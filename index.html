@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' blob: file:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Digiwall</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Roboto,sans-serif}
+header{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 18px 30px;background:var(--box);background:linear-gradient(135deg,var(--acc),var(--a2));color:var(--on);border-radius:0 0 34px 34px;box-shadow:0 8px 26px color-mix(in srgb,var(--acc) 30%,transparent)}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:var(--on);opacity:.1;pointer-events:none}
+header::before{width:200px;height:200px;right:-55px;top:-100px}
+header::after{width:120px;height:120px;left:42%;bottom:-80px}
+header>*{position:relative}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+header h1{font-size:28px;line-height:1.1;letter-spacing:-1px}
+header #aboutBtn{min-height:42px;padding:0 16px;color:var(--on);background:rgba(127,127,127,.28);background:color-mix(in srgb,var(--on) 18%,transparent);border:1px solid rgba(127,127,127,.4);border:1px solid color-mix(in srgb,var(--on) 30%,transparent);border-radius:999px;transition:transform .15s}
+header #aboutBtn:active{transform:scale(.95)}
+h1{margin:0;font-size:30px;letter-spacing:-1px}h2{margin:0;font-size:18px}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);cursor:pointer}
+button.main{background:var(--acc);color:var(--on);border:0;font-weight:700;width:100%}button:disabled{opacity:.5}
+input:not([type=file],[type=checkbox]){width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+nav{position:fixed;inset:auto 0 0;display:flex;gap:8px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);z-index:2}
+nav button{flex:1;border:0}nav button.on{background:var(--box);color:var(--onbox);font-weight:700}
+main{padding:16px 14px 90px;max-width:1100px;margin:auto}
+.card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.file{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.file img,.file i{width:100%;height:90px;object-fit:cover;border-radius:10px;background:var(--box);color:var(--onbox);display:grid;place-items:center;font-style:normal;font-weight:700}
+.file span,.out span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.out{display:flex;gap:10px;align-items:center}.out span{flex:1}.out img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+#aboutView{max-width:640px;margin:auto}#back{margin-bottom:14px}.dev{align-items:center;text-align:center}.frame{width:148px;height:148px;border-radius:50%;padding:5px;border:3px solid var(--acc);background:var(--box);display:grid;place-items:center;font-size:64px;overflow:hidden}.frame img{width:100%;height:100%;object-fit:cover;border-radius:50%}body.sub{padding-left:0}.msg:empty{display:none}.msg{margin:0;min-height:1.5em;font-size:13px}label.check{display:flex;gap:10px;align-items:center;font-size:14px}
+#aboutBtn{display:inline-flex;align-items:center;gap:8px;font-weight:600}#aboutBtn svg{flex:none}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.links a{min-height:42px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:600}.links a:hover{background:var(--box);color:var(--onbox)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ttl,#aboutView h2{display:flex;align-items:center;gap:10px}
+#back{display:inline-flex;align-items:center;gap:8px;font-weight:600}#back .ic{width:20px;height:20px}
+#devPh .ic{width:64px;height:64px;stroke-width:1.5}
+/* colorful About page */
+#aboutView .card{border-width:1px 1px 1px 6px;border-left-color:var(--acc);background:var(--card);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+#aboutView .card h2{font-size:19px}
+#aboutView .card:nth-of-type(2){background:var(--acc);background:linear-gradient(135deg,var(--acc),var(--a2));color:var(--on);border-color:var(--acc)}
+#aboutView .card:nth-of-type(1){background:var(--box);color:var(--onbox);border-color:var(--acc);border-left-color:var(--acc)}
+#aboutView .head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:19px;font-weight:700;text-align:left}
+#aboutView .body{display:flex;flex-direction:column;gap:12px}
+.chev{flex:none;width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.head[aria-expanded=true] .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
+#aboutView .card:nth-of-type(3),#aboutView .card:nth-of-type(6){--c:var(--a2)}
+#aboutView .card:nth-of-type(4),#aboutView .card:nth-of-type(7){--c:var(--a3)}
+#aboutView .card:nth-of-type(5),#aboutView .card:nth-of-type(8){--c:var(--a4)}
+#aboutView .card:nth-of-type(n+3){border-left-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+#aboutView .opt{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.14);font-size:14px;line-height:1.5}
+#aboutView .opt b{font-size:14px}
+#aboutView .links a{background:var(--acc);color:var(--on);border:0}
+#aboutView .links a:hover{background:var(--onbox);color:var(--box)}
+@media(min-width:760px){
+ nav{inset:0 auto 0 0;width:110px;flex-direction:column;justify-content:center;border:0;border-right:1px solid var(--line)}nav button{flex:none;padding:0}
+ body:not(.sub){padding-left:110px}main{padding:22px}
+ #lockView{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+ #unlockView{max-width:640px;margin:auto}
+}
+header{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+nav{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+</style></head><body>
+<header><div class="brand"><div><h1>Digiwall</h1></div></div><button id="aboutBtn" aria-label="About"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>About</button></header>
+<main>
+<section id="lockView">
+ <div class="card">
+  <h2>Your Files</h2>
+  <button class="main" id="addBtn">Add</button>
+  <input type="file" id="pick" multiple hidden>
+  <p class="msg" id="count"></p>
+  <div id="list"></div>
+  <button id="clear" hidden>Clear all</button>
+ </div>
+ <div class="card">
+  <h2>Lock</h2>
+  <input type="password" id="pw" placeholder="Password" autocomplete="off">
+  <input type="password" id="pw2" placeholder="Confirm password" autocomplete="off">
+  <p class="msg" id="str"></p>
+  <div class="row"><button id="gen">Suggest</button><button id="show">Show</button><button id="copy">Copy</button></div>
+  <label class="check"><input type="checkbox" id="compat">Open in Normal Tool (weaker protection)</label>
+  <label class="check"><input type="checkbox" id="hide">Hide File Name</label>
+  <button class="main" id="build">Create locked ZIP</button>
+  <button id="save" hidden>Save ZIP</button>
+  <p class="msg" id="msg" role="status"></p>
+ </div>
+</section>
+<section id="unlockView" hidden>
+ <div class="card">
+  <h2>Open a ZIP</h2>
+  <input type="file" id="zip" accept=".zip">
+  <input type="password" id="upw" placeholder="Password" autocomplete="off">
+  <button class="main" id="open">Unlock</button>
+  <p class="msg" id="umsg" role="status"></p>
+  <div id="outList" class="card" hidden></div>
+ </div>
+</section>
+<section id="aboutView" hidden>
+ <button id="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button>
+ <div class="card dev">
+  <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Developer</h2>
+  <div class="frame"><span id="devPh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><img id="devImg" alt="Developer photo" hidden></div>
+  <b>Pushpam</b>
+  <span>Developer of Digiwall. Built to keep personal photos, videos and files private, simple to use and fully offline.</span>
+  <div class="links" id="links"></div>
+ </div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec1"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Digiwall</span><i class="chev"></i></button><div class="body" id="sec1" hidden><span>Version 2.7</span><span>Digiwall locks photos, videos, music and fonts inside a password protected ZIP and opens them again. Everything happens on your device, with no account and no internet.</span><div class="opt"><b>Supported files</b><span>Images (JPG, PNG, WebP, GIF, HEIC and more), audio (MP3, M4A, WAV, FLAC and more), video (MP4, MOV, MKV, WebM and more) and fonts (TTF, OTF, WOFF and more). Other file types are skipped when you add them.</span></div><div class="opt"><b>Themes</b><span>A colour theme is chosen when the app opens and follows your light or dark mode. The About page colours follow the theme too.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec2"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>How to use</span><i class="chev"></i></button><div class="body" id="sec2" hidden><div class="opt"><b>Lock your files</b><span>1. Tap Add and choose your files.<br>2. Type a password twice, or tap Suggest.<br>3. Tap Create locked ZIP.<br>4. Tap Save ZIP and choose where to keep it.</span></div><div class="opt"><b>Unlock your files</b><span>1. Open the Unlock tab and choose your ZIP.<br>2. Enter the password and tap Unlock.<br>3. Tap Save next to a file, or Save all.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec3"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>Lock options</span><i class="chev"></i></button><div class="body" id="sec3" hidden><div class="opt"><b>Add</b><span>Opens your file picker. You can choose many files at once. If two files have the same name, Digiwall adds (2), (3) and so on, so nothing is overwritten.</span></div><div class="opt"><b>Remove and Clear all</b><span>Remove takes one file off the list. Clear all empties the list. Your original files on the phone are never touched.</span></div><div class="opt"><b>Password and Confirm</b><span>Use at least 8 characters, with at least 4 different characters. Both boxes must match. A meter under the box shows Weak, Medium or Strong as you type.</span></div><div class="opt"><b>Suggest</b><span>Creates a random 20 character password from letters, numbers and symbols, fills both boxes and shows it. Look-alike characters such as 0, O, 1, l and I are left out so it is easy to read.</span></div><div class="opt"><b>Show and Hide</b><span>Switches the password between dots and readable text.</span></div><div class="opt"><b>Copy</b><span>Copies the password so you can keep it in a password manager. In the app the clipboard is cleared after 60 seconds.</span></div><div class="opt"><b>Open in Normal Tool</b><span><b>Off (default):</b> strongest protection (AES-256 with 600,000 password hardening rounds), but only Digiwall can open the ZIP.<br><b>On:</b> makes a standard AES-256 ZIP that 7-Zip, WinZip and similar tools can open. It uses only 1,000 hardening rounds, so a weak password is much easier to guess. In this mode Digiwall asks for at least 12 characters.</span></div><div class="opt"><b>Hide File Name</b><span>Packs your files into an inner ZIP first, so anyone looking at the locked ZIP sees only one file called vault-payload.zip. Digiwall unpacks it for you. In other tools you get that inner ZIP after unlocking. Without this option, file names can be seen even without the password. The total size of the files is always visible.</span></div><div class="opt"><b>Create locked ZIP and Save ZIP</b><span>Create builds the ZIP, and large files take a little while. Save ZIP then appears and saves digiwall-locked.zip. If you change the files, password or options after that, the ready ZIP is cleared and you create it again, so a saved ZIP always matches what you see.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec4"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>Unlock options</span><i class="chev"></i></button><div class="body" id="sec4" hidden><div class="opt"><b>Choose ZIP</b><span>Pick a ZIP made by Digiwall or a standard AES-256 password ZIP. ZIPs without a password also open.</span></div><div class="opt"><b>Password</b><span>Use the same password you set when locking. A wrong password shows Wrong password or damaged file, because the app cannot tell the two apart.</span></div><div class="opt"><b>Unlock</b><span>Opens the ZIP inside the app and lists the files. Photos show a small preview. The password box is cleared after a successful unlock.</span></div><div class="opt"><b>Save</b><span>Saves one file to the place you choose.</span></div><div class="opt"><b>Save all (ZIP without password)</b><span>Appears when there is more than one file. It creates a new ZIP with no password, so keep it somewhere safe and delete it after use.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec5"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>Password tips</span><i class="chev"></i></button><div class="body" id="sec5" hidden><div class="opt"><b>Longer is stronger</b><span>Use 16 or more characters, or a few random words joined together.</span></div><div class="opt"><b>Never reuse</b><span>Do not use a password from your email, social or banking accounts.</span></div><div class="opt"><b>Keep it safe</b><span>Store it in a password manager or another safe place. There is no reset.</span></div><div class="opt"><b>Use Suggest</b><span>A random password from Suggest is the hardest to guess.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec6"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</span><i class="chev"></i></button><div class="body" id="sec6" hidden><div class="opt"><b>Fully offline</b><span>The app page is built to block network requests. Your files, passwords and ZIPs are not sent anywhere.</span></div><div class="opt"><b>Nothing is kept</b><span>Files and passwords stay in memory only while the app is open, and the password boxes are cleared when the app locks.</span></div><div class="opt"><b>Only what you choose leaves</b><span>ZIPs and files you save yourself, and the developer links on this page, which open in your browser.</span></div></div></div>
+ <div class="card"><button class="head" aria-expanded="false" aria-controls="sec7"><span class="ttl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Remember and limits</span><i class="chev"></i></button><div class="body" id="sec7" hidden><div class="opt"><b>No password recovery</b><span>A forgotten password cannot be recovered. Nobody, including the developer, can open the ZIP.</span></div><div class="opt"><b>Originals are kept</b><span>Digiwall never deletes your original files. Unlock the ZIP once to confirm it works, then delete the originals yourself if you want.</span></div><div class="opt"><b>Size limit</b><span>About 300 MB of files per ZIP, because everything is processed in memory. Split large collections into several ZIPs.</span></div><div class="opt"><b>Keep a backup</b><span>Keep a second copy of important ZIPs. A damaged ZIP cannot be repaired.</span></div><div class="opt"><b>Safety check</b><span>On start, Digiwall tests its encryption engine. If the test fails, locking and unlocking are turned off to protect your files.</span></div></div></div>
+</section>
+</main>
+<nav><button class="on" id="tabLock">Lock</button><button id="tabUnlock">Unlock</button></nav>
+<script>
+'use strict';
+const DYNAMIC_THEMES = [
+  {
+    id: 'google-cobalt',
+    name: '01. Google Cobalt',
+    light: { bgApp:'#f6f8fc', bgSurface:'#ffffff', bgContainer:'#e9eef6', hover:'rgba(11,87,208,0.08)', text1:'#1f1f1f', text2:'#5f6368', border:'#dce2ec', accent:'#0b57d0', onAccent:'#ffffff', container:'#d3e3fd', onContainer:'#041e49' },
+    dark:  { bgApp:'#111318', bgSurface:'#191c22', bgContainer:'#232730', hover:'rgba(168,199,250,0.10)', text1:'#e3e2e6', text2:'#9aa0a6', border:'#2f3540', accent:'#a8c7fa', onAccent:'#062e6f', container:'#0842a0', onContainer:'#d3e3fd' }
+  },
+  {
+    id: 'emerald-vault',
+    name: '02. Emerald Vault',
+    light: { bgApp:'#f3f8f5', bgSurface:'#ffffff', bgContainer:'#e6efe9', hover:'rgba(15,107,79,0.08)', text1:'#12201b', text2:'#51635c', border:'#d3e0d9', accent:'#0f6b4f', onAccent:'#ffffff', container:'#c8eedc', onContainer:'#04291d' },
+    dark:  { bgApp:'#0e1613', bgSurface:'#16201c', bgContainer:'#1f2c27', hover:'rgba(95,208,168,0.10)', text1:'#e2ece7', text2:'#95aba2', border:'#2b3c35', accent:'#5fd0a8', onAccent:'#003827', container:'#00513a', onContainer:'#c8eedc' }
+  },
+  {
+    id: 'royal-amethyst',
+    name: '03. Royal Amethyst',
+    light: { bgApp:'#f8f5fc', bgSurface:'#ffffff', bgContainer:'#efe9f6', hover:'rgba(103,80,164,0.08)', text1:'#1d1b20', text2:'#625b71', border:'#e2dae9', accent:'#6750a4', onAccent:'#ffffff', container:'#eaddff', onContainer:'#21005d' },
+    dark:  { bgApp:'#141218', bgSurface:'#1d1b22', bgContainer:'#27242e', hover:'rgba(208,188,255,0.10)', text1:'#e6e0e9', text2:'#a39cb0', border:'#363240', accent:'#d0bcff', onAccent:'#381e72', container:'#4f378b', onContainer:'#eaddff' }
+  },
+  {
+    id: 'sunset-terracotta',
+    name: '04. Sunset Terracotta',
+    light: { bgApp:'#fbf6f4', bgSurface:'#ffffff', bgContainer:'#f4eae6', hover:'rgba(156,65,44,0.08)', text1:'#231917', text2:'#6b5a55', border:'#e7d8d2', accent:'#9c412c', onAccent:'#ffffff', container:'#ffdad2', onContainer:'#3d0700' },
+    dark:  { bgApp:'#191210', bgSurface:'#221917', bgContainer:'#2d221f', hover:'rgba(255,180,163,0.10)', text1:'#f0dfdb', text2:'#b59f9a', border:'#3e302c', accent:'#ffb4a3', onAccent:'#5e1705', container:'#7d2b17', onContainer:'#ffdad2' }
+  },
+  {
+    id: 'oceanic-teal',
+    name: '05. Oceanic Teal',
+    light: { bgApp:'#f2f8f9', bgSurface:'#ffffff', bgContainer:'#e4eff1', hover:'rgba(0,104,118,0.08)', text1:'#131f21', text2:'#506164', border:'#d0dfe2', accent:'#006876', onAccent:'#ffffff', container:'#a1efff', onContainer:'#001f24' },
+    dark:  { bgApp:'#0e1516', bgSurface:'#161f21', bgContainer:'#1e2a2d', hover:'rgba(130,211,226,0.10)', text1:'#dee3e5', text2:'#94a6a9', border:'#2a393c', accent:'#82d3e2', onAccent:'#00363e', container:'#004e59', onContainer:'#a1efff' }
+  },
+  {
+    id: 'amber-ochre',
+    name: '06. Amber Ochre',
+    light: { bgApp:'#faf7f0', bgSurface:'#ffffff', bgContainer:'#f2ece0', hover:'rgba(125,88,0,0.08)', text1:'#201b12', text2:'#675e4d', border:'#e4dccb', accent:'#7d5800', onAccent:'#ffffff', container:'#ffde9f', onContainer:'#271900' },
+    dark:  { bgApp:'#17130c', bgSurface:'#201b13', bgContainer:'#2b2419', hover:'rgba(248,189,42,0.10)', text1:'#ece1d3', text2:'#b0a491', border:'#3b3224', accent:'#f8bd2a', onAccent:'#422c00', container:'#5e4100', onContainer:'#ffde9f' }
+  },
+  {
+    id: 'crimson-rose',
+    name: '07. Crimson Rose',
+    light: { bgApp:'#fbf5f7', bgSurface:'#ffffff', bgContainer:'#f3e8ec', hover:'rgba(154,53,88,0.08)', text1:'#22191c', text2:'#6a595f', border:'#e6d6dc', accent:'#9a3558', onAccent:'#ffffff', container:'#ffd9e3', onContainer:'#3e001b' },
+    dark:  { bgApp:'#181114', bgSurface:'#21191c', bgContainer:'#2c2125', hover:'rgba(255,177,201,0.10)', text1:'#efdfe3', text2:'#b49ea5', border:'#3d2f34', accent:'#ffb1c9', onAccent:'#5f0a2b', container:'#7c2141', onContainer:'#ffd9e3' }
+  },
+  {
+    id: 'indigo-dusk',
+    name: '08. Indigo Dusk',
+    light: { bgApp:'#f5f6fc', bgSurface:'#ffffff', bgContainer:'#eaecf6', hover:'rgba(67,85,185,0.08)', text1:'#1a1b22', text2:'#595d6e', border:'#dadde9', accent:'#4355b9', onAccent:'#ffffff', container:'#dee0ff', onContainer:'#00105c' },
+    dark:  { bgApp:'#121319', bgSurface:'#1a1b23', bgContainer:'#232530', hover:'rgba(186,195,255,0.10)', text1:'#e2e2eb', text2:'#9c9fb1', border:'#303342', accent:'#bac3ff', onAccent:'#0a2289', container:'#293ca0', onContainer:'#dee0ff' }
+  },
+  {
+    id: 'pinkz-rose',
+    name: 'Pinkz Rose',
+    light: { bgApp:'#fdf5f8', bgSurface:'#ffffff', bgContainer:'#f7e6ed', hover:'rgba(168,26,88,0.08)', text1:'#211218', text2:'#6b4d59', border:'#ebd2dd', accent:'#a81a58', onAccent:'#ffffff', container:'#ffd6e7', onContainer:'#3d001b' },
+    dark:  { bgApp:'#140d10', bgSurface:'#1c1216', bgContainer:'#26181e', hover:'rgba(255,148,194,0.10)', text1:'#f0e3e8', text2:'#b395a2', border:'#38232c', accent:'#ff94c2', onAccent:'#42001d', container:'#5e1134', onContainer:'#ffd6e7' }
+  },
+  {
+    id: 'pinkz-cosmic',
+    name: 'Pinkz Cosmic',
+    light: { bgApp:'#f7f5fc', bgSurface:'#ffffff', bgContainer:'#ece7f7', hover:'rgba(138,43,140,0.08)', text1:'#1b1429', text2:'#5b4e75', border:'#dad2eb', accent:'#8a2b8c', onAccent:'#ffffff', container:'#f3d6f5', onContainer:'#330036' },
+    dark:  { bgApp:'#0c0a14', bgSurface:'#131021', bgContainer:'#1c1730', hover:'rgba(242,140,206,0.10)', text1:'#ece8f7', text2:'#9f94bd', border:'#2c2447', accent:'#f28cce', onAccent:'#380028', container:'#4a1442', onContainer:'#f3d6f5' }
+  },
+  {
+    id: 'graphite-monochrome',
+    name: '10. Graphite Slate',
+    light: { bgApp:'#f7f7f8', bgSurface:'#ffffff', bgContainer:'#ededf0', hover:'rgba(32,33,36,0.08)', text1:'#111111', text2:'#555555', border:'#dadce0', accent:'#202124', onAccent:'#ffffff', container:'#e1e3e8', onContainer:'#111111' },
+    dark:  { bgApp:'#0e0e10', bgSurface:'#17171a', bgContainer:'#222226', hover:'rgba(232,234,237,0.10)', text1:'#f1f3f4', text2:'#9aa0a6', border:'#303136', accent:'#e8eaed', onAccent:'#111111', container:'#35363c', onContainer:'#f1f3f4' }
+  }
+];
+
+
+const AES_SBOX = (() => {
+    const s = new Uint8Array(256);
+    let p = 1, q = 1;
+    do {
+      p = (p ^ (p << 1) ^ (p & 0x80 ? 0x1b : 0)) & 0xff;
+      // FIX: divide q by 3 (standard GF(2^8) inverse step, 8-bit truncated)
+      q ^= (q << 1) & 0xff; q ^= (q << 2) & 0xff; q ^= (q << 4) & 0xff;
+      if (q & 0x80) q ^= 0x09;
+      s[p] = (q ^ ((q << 1) | (q >>> 7)) ^ ((q << 2) | (q >>> 6)) ^ ((q << 3) | (q >>> 5)) ^ ((q << 4) | (q >>> 4)) ^ 0x63) & 0xff;
+    } while (p !== 1);
+    s[0] = 0x63;
+    return s;
+  })();
+
+  const AES_RCON = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36];
+
+  function subWord(w) {
+    return ((AES_SBOX[(w >>> 24) & 0xff] << 24) | (AES_SBOX[(w >>> 16) & 0xff] << 16) | (AES_SBOX[(w >>> 8) & 0xff] << 8) | AES_SBOX[w & 0xff]) >>> 0;
+  }
+
+  function expandAes256Key(keyBytes) {
+    const w = new Uint32Array(60);
+    for (let i = 0; i < 8; i++) {
+      w[i] = ((keyBytes[4 * i] << 24) | (keyBytes[4 * i + 1] << 16) | (keyBytes[4 * i + 2] << 8) | keyBytes[4 * i + 3]) >>> 0;
+    }
+    for (let i = 8; i < 60; i++) {
+      let temp = w[i - 1];
+      if (i % 8 === 0) temp = (subWord(((temp << 8) | (temp >>> 24)) >>> 0) ^ (AES_RCON[(i / 8) - 1] << 24)) >>> 0;
+      else if (i % 8 === 4) temp = subWord(temp);
+      w[i] = (w[i - 8] ^ temp) >>> 0;
+    }
+    return w;
+  }
+
+  function aes256EncryptBlock(block16, w) {
+    let s0 = ((block16[0] << 24) | (block16[1] << 16) | (block16[2] << 8) | block16[3]) >>> 0;
+    let s1 = ((block16[4] << 24) | (block16[5] << 16) | (block16[6] << 8) | block16[7]) >>> 0;
+    let s2 = ((block16[8] << 24) | (block16[9] << 16) | (block16[10] << 8) | block16[11]) >>> 0;
+    let s3 = ((block16[12] << 24) | (block16[13] << 16) | (block16[14] << 8) | block16[15]) >>> 0;
+    s0 ^= w[0]; s1 ^= w[1]; s2 ^= w[2]; s3 ^= w[3];
+
+    const xtime = x => (((x << 1) ^ ((x & 0x80) ? 0x1b : 0)) & 0xff);
+    const mixCol = (a, b, c, d) => {
+      const x = a ^ b ^ c ^ d;
+      return (((a ^ x ^ xtime(a ^ b)) & 0xff) << 24 | ((b ^ x ^ xtime(b ^ c)) & 0xff) << 16 | ((c ^ x ^ xtime(c ^ d)) & 0xff) << 8 | ((d ^ x ^ xtime(d ^ a)) & 0xff)) >>> 0;
+    };
+
+    for (let r = 1; r <= 14; r++) {
+      const a0 = AES_SBOX[(s0 >>> 24) & 0xff], a1 = AES_SBOX[(s0 >>> 16) & 0xff], a2 = AES_SBOX[(s0 >>> 8) & 0xff], a3 = AES_SBOX[s0 & 0xff];
+      const b0 = AES_SBOX[(s1 >>> 24) & 0xff], b1 = AES_SBOX[(s1 >>> 16) & 0xff], b2 = AES_SBOX[(s1 >>> 8) & 0xff], b3 = AES_SBOX[s1 & 0xff];
+      const c0 = AES_SBOX[(s2 >>> 24) & 0xff], c1 = AES_SBOX[(s2 >>> 16) & 0xff], c2 = AES_SBOX[(s2 >>> 8) & 0xff], c3 = AES_SBOX[s2 & 0xff];
+      const d0 = AES_SBOX[(s3 >>> 24) & 0xff], d1 = AES_SBOX[(s3 >>> 16) & 0xff], d2 = AES_SBOX[(s3 >>> 8) & 0xff], d3 = AES_SBOX[s3 & 0xff];
+
+      const t0 = ((a0 << 24) | (b1 << 16) | (c2 << 8) | d3) >>> 0;
+      const t1 = ((b0 << 24) | (c1 << 16) | (d2 << 8) | a3) >>> 0;
+      const t2 = ((c0 << 24) | (d1 << 16) | (a2 << 8) | b3) >>> 0;
+      const t3 = ((d0 << 24) | (a1 << 16) | (b2 << 8) | c3) >>> 0;
+
+      if (r < 14) {
+        s0 = mixCol((t0 >>> 24) & 0xff, (t0 >>> 16) & 0xff, (t0 >>> 8) & 0xff, t0 & 0xff);
+        s1 = mixCol((t1 >>> 24) & 0xff, (t1 >>> 16) & 0xff, (t1 >>> 8) & 0xff, t1 & 0xff);
+        s2 = mixCol((t2 >>> 24) & 0xff, (t2 >>> 16) & 0xff, (t2 >>> 8) & 0xff, t2 & 0xff);
+        s3 = mixCol((t3 >>> 24) & 0xff, (t3 >>> 16) & 0xff, (t3 >>> 8) & 0xff, t3 & 0xff);
+      } else {
+        s0 = t0; s1 = t1; s2 = t2; s3 = t3;
+      }
+      const k = r * 4;
+      s0 = (s0 ^ w[k]) >>> 0; s1 = (s1 ^ w[k + 1]) >>> 0; s2 = (s2 ^ w[k + 2]) >>> 0; s3 = (s3 ^ w[k + 3]) >>> 0;
+    }
+
+    const out = new Uint8Array(16);
+    out[0] = (s0 >>> 24) & 0xff; out[1] = (s0 >>> 16) & 0xff; out[2] = (s0 >>> 8) & 0xff; out[3] = s0 & 0xff;
+    out[4] = (s1 >>> 24) & 0xff; out[5] = (s1 >>> 16) & 0xff; out[6] = (s1 >>> 8) & 0xff; out[7] = s1 & 0xff;
+    out[8] = (s2 >>> 24) & 0xff; out[9] = (s2 >>> 16) & 0xff; out[10] = (s2 >>> 8) & 0xff; out[11] = s2 & 0xff;
+    out[12] = (s3 >>> 24) & 0xff; out[13] = (s3 >>> 16) & 0xff; out[14] = (s3 >>> 8) & 0xff; out[15] = s3 & 0xff;
+    return out;
+  }
+
+  // Fast path used for bulk encryption: table-driven AES-256, one keystream block per call
+  const TE0 = new Uint32Array(256), TE1 = new Uint32Array(256), TE2 = new Uint32Array(256), TE3 = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const s = AES_SBOX[i], s2 = ((s << 1) ^ ((s & 0x80) ? 0x1b : 0)) & 0xff, s3 = s2 ^ s;
+    const t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+    TE0[i] = t; TE1[i] = ((t >>> 8) | (t << 24)) >>> 0; TE2[i] = ((t >>> 16) | (t << 16)) >>> 0; TE3[i] = ((t >>> 24) | (t << 8)) >>> 0;
+  }
+  // keystream for the ZIP-AES counter block (little-endian counter c, rest zero) -> 16 bytes at ks
+  function aesCtrBlock(c, w, ks) {
+    let s0 = ((((c & 255) << 24) | (((c >>> 8) & 255) << 16) | (((c >>> 16) & 255) << 8) | ((c >>> 24) & 255)) ^ w[0]) >>> 0, s1 = w[1], s2 = w[2], s3 = w[3], t0, t1, t2, t3;
+    for (let k = 4; k < 56; k += 4) {
+      t0 = TE0[s0 >>> 24] ^ TE1[(s1 >>> 16) & 255] ^ TE2[(s2 >>> 8) & 255] ^ TE3[s3 & 255] ^ w[k];
+      t1 = TE0[s1 >>> 24] ^ TE1[(s2 >>> 16) & 255] ^ TE2[(s3 >>> 8) & 255] ^ TE3[s0 & 255] ^ w[k + 1];
+      t2 = TE0[s2 >>> 24] ^ TE1[(s3 >>> 16) & 255] ^ TE2[(s0 >>> 8) & 255] ^ TE3[s1 & 255] ^ w[k + 2];
+      t3 = TE0[s3 >>> 24] ^ TE1[(s0 >>> 16) & 255] ^ TE2[(s1 >>> 8) & 255] ^ TE3[s2 & 255] ^ w[k + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3;
+    }
+    t0 = ((AES_SBOX[s0 >>> 24] << 24) | (AES_SBOX[(s1 >>> 16) & 255] << 16) | (AES_SBOX[(s2 >>> 8) & 255] << 8) | AES_SBOX[s3 & 255]) ^ w[56];
+    t1 = ((AES_SBOX[s1 >>> 24] << 24) | (AES_SBOX[(s2 >>> 16) & 255] << 16) | (AES_SBOX[(s3 >>> 8) & 255] << 8) | AES_SBOX[s0 & 255]) ^ w[57];
+    t2 = ((AES_SBOX[s2 >>> 24] << 24) | (AES_SBOX[(s3 >>> 16) & 255] << 16) | (AES_SBOX[(s0 >>> 8) & 255] << 8) | AES_SBOX[s1 & 255]) ^ w[58];
+    t3 = ((AES_SBOX[s3 >>> 24] << 24) | (AES_SBOX[(s0 >>> 16) & 255] << 16) | (AES_SBOX[(s1 >>> 8) & 255] << 8) | AES_SBOX[s2 & 255]) ^ w[59];
+    ks[0] = t0 >>> 24; ks[1] = t0 >>> 16; ks[2] = t0 >>> 8; ks[3] = t0;
+    ks[4] = t1 >>> 24; ks[5] = t1 >>> 16; ks[6] = t1 >>> 8; ks[7] = t1;
+    ks[8] = t2 >>> 24; ks[9] = t2 >>> 16; ks[10] = t2 >>> 8; ks[11] = t2;
+    ks[12] = t3 >>> 24; ks[13] = t3 >>> 16; ks[14] = t3 >>> 8; ks[15] = t3;
+  }
+
+  // Startup self-test: FIPS-197 AES-256 known-answer vector
+  function aesSelfTest() {
+    try {
+      const k = Uint8Array.from({length: 32}, (_, i) => i), p = Uint8Array.from({length: 16}, (_, i) => i * 17);
+      const o = aes256EncryptBlock(p, expandAes256Key(k));
+      if (Array.from(o, b => b.toString(16).padStart(2, '0')).join('') !== '8ea2b7ca516745bfeafc49904b496089') return false;
+      // the fast bulk path must agree with the reference implementation
+      const w = expandAes256Key(Uint8Array.from({length: 32}, (_, i) => (i * 7 + 3) & 255)), ks = new Uint8Array(16), blk = new Uint8Array(16);
+      for (const c of [1, 2, 255, 256, 65535, 65536, 16777216, 4294967295]) {
+        new DataView(blk.buffer).setUint32(0, c, true);
+        const ref = aes256EncryptBlock(blk, w); aesCtrBlock(c, w, ks);
+        for (let i = 0; i < 16; i++) if (ref[i] !== ks[i]) return false;
+      }
+      return true;
+    } catch { return false; }
+  }
+  const AES_OK = aesSelfTest();
+
+
+const $=id=>document.getElementById(id), native=window.Pinkz, enc=new TextEncoder(), dec=new TextDecoder();
+const ROUNDS=600000, MAX_TOTAL=300*1024*1024;
+let theme=0, dark=matchMedia('(prefers-color-scheme: dark)').matches;
+function hueShift(hex,d){
+ const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+ const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,c=mx-mn;let hu=0,s=0;
+ if(c){s=c/(1-Math.abs(2*l-1));hu=mx===r?((g-b)/c)%6:mx===g?(b-r)/c+2:(r-g)/c+4;hu*=60;if(hu<0)hu+=360}
+ return `hsl(${Math.round((hu+d)%360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+}
+function paint(){
+ const p=DYNAMIC_THEMES[theme][dark?'dark':'light'];
+ for(const [v,k] of [['bg','bgApp'],['card','bgSurface'],['tx','text1'],['line','border'],['acc','accent'],['on','onAccent'],['box','container'],['onbox','onContainer']])
+  document.documentElement.style.setProperty('--'+v,p[k]);
+ for(const[v,d]of[['a2',45],['a3',135],['a4',225]])document.documentElement.style.setProperty('--'+v,hueShift(p.accent,d));
+ document.documentElement.style.colorScheme=dark?'dark':'light';
+}
+function newTheme(){
+ if(native) theme=native.theme();
+ else{let last=-1;try{last=+(localStorage.getItem('t')??-1)}catch{}
+  do theme=Math.random()*DYNAMIC_THEMES.length|0;while(theme===last);
+  try{localStorage.setItem('t',theme)}catch{}}
+ paint();
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{dark=e.matches;paint()});
+newTheme();
+
+/* ---- ZIP engine ---- */
+const CRC=Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return~c>>>0};
+async function derive(pw,salt,iter,hash){
+ const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+ const d=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:iter,hash},k,528));
+ return{key:d.slice(0,32),mac:await crypto.subtle.importKey('raw',d.slice(32,64),{name:'HMAC',hash},false,['sign']),check:d.slice(64)};
+}
+async function ctr(data,key){
+ const w=expandAes256Key(key),out=new Uint8Array(data.length),ks=new Uint8Array(16);
+ for(let o=0,c=1;o<data.length;o+=16,c++){
+  if(o%4194304===0)await new Promise(r=>setTimeout(r));
+  aesCtrBlock(c,w,ks);
+  const n=Math.min(16,data.length-o);
+  for(let i=0;i<n;i++)out[o+i]=data[o+i]^ks[i];
+ }
+ return out;
+}
+const sign=async(mac,d)=>new Uint8Array(await crypto.subtle.sign('HMAC',mac,d)).slice(0,10);
+const header=(size,fields)=>{const a=new Uint8Array(size),v=new DataView(a.buffer);for(const[o,val,n=2]of fields)n===4?v.setUint32(o,val,true):v.setUint16(o,val,true);return a};
+async function makeZip(files,pw,strong){
+ const parts=[],central=[];let off=0;
+ for(const f of files){
+  const name=enc.encode(f.name);let body=[f.data],extra=new Uint8Array(0);
+  if(pw){
+   const salt=crypto.getRandomValues(new Uint8Array(16)),k=await derive(pw,salt,strong?ROUNDS:1000,strong?'SHA-256':'SHA-1');
+   const c=await ctr(f.data,k.key);body=[salt,k.check,c,await sign(k.mac,c)];
+   extra=new Uint8Array(strong?19:11);extra.set([1,0x99,7,0,2,0,65,69,3,0,0]);
+   if(strong){extra.set([0x50,0x5a,4,0],11);new DataView(extra.buffer).setUint32(15,ROUNDS,true)}
+  }
+  const len=body.reduce((s,b)=>s+b.length,0),crc=pw?0:crc32(f.data);
+  const common=b=>[[b,pw?51:20],[b+2,pw?0x801:0x800],[b+4,pw?99:0],[b+8,33],[b+10,crc,4],[b+14,len,4],[b+18,f.data.length,4],[b+22,name.length],[b+24,extra.length]];
+  const lh=header(30,[[0,0x04034b50,4],...common(4)]);
+  const ch=header(46,[[0,0x02014b50,4],[4,63],...common(6),[42,off,4]]);
+  parts.push(lh,name,extra,...body);central.push(ch,name,extra);
+  off+=30+name.length+extra.length+len;
+ }
+ if(off>=0xffffffff||files.length>=65535)throw Error('One ZIP can hold up to 4 GB and 65,534 files. Make two ZIPs.');
+ const size=central.reduce((s,b)=>s+b.length,0);
+ return new Blob([...parts,...central,header(22,[[0,0x06054b50,4],[8,files.length],[10,files.length],[12,size,4],[16,off,4]])],{type:'application/zip'});
+}
+// FIX: output is capped at the size the ZIP declares, so a crafted file cannot blow up memory
+async function inflate(b,max){
+ const r=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),ch=[];let n=0;
+ for(;;){
+  const{done,value}=await r.read();if(done)break;
+  n+=value.length;if(n>max){r.cancel();throw Error('File is damaged')}
+  ch.push(value);
+ }
+ const out=new Uint8Array(n);let o=0;for(const c of ch){out.set(c,o);o+=c.length}
+ return out;
+}
+const safeName=n=>n.replace(/\\/g,'/').split('/').filter(p=>p&&p!=='.'&&p!=='..').join('/')||'file';
+async function readZip(z,pw,depth=0,budget={left:MAX_TOTAL}){
+ const v=new DataView(z.buffer,z.byteOffset,z.length),u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
+ let e=z.length-22;while(e>=0&&u32(e)!==0x06054b50)e--;
+ if(e<0)throw Error('This is not a ZIP file');
+ const count=u16(e+10);let p=u32(e+16);const out=[];
+ if(count===65535||p===0xffffffff)throw Error('This large ZIP format is not supported');
+ for(let i=0;i<count;i++){
+  if(u32(p)!==0x02014b50)throw Error('ZIP file is damaged');
+  const flags=u16(p+8),crc=u32(p+16),csize=u32(p+20),usize=u32(p+24),nl=u16(p+28),xl=u16(p+30),lo=u32(p+42);
+  let method=u16(p+10),strength=0,iter=0;
+  const name=dec.decode(z.subarray(p+46,p+46+nl));
+  for(let x=p+46+nl;x+4<=p+46+nl+xl;x+=4+u16(x+2)){
+   if(u16(x)===0x9901){strength=z[x+8];if(method===99)method=u16(x+9)}
+   if(u16(x)===0x5a50)iter=u32(x+4);
+  }
+  p+=46+nl+xl+u16(p+32);
+  if(name.endsWith('/'))continue;
+  const start=lo+30+u16(lo+26)+u16(lo+28);let data=z.subarray(start,start+csize);
+  if(flags&1){
+   if(strength!==3)throw Error('Only AES-256 locked ZIP files can be opened');
+   if(!pw)throw Error('Enter the password');
+   const salt=data.slice(0,16),check=data.slice(16,18),c=data.slice(18,-10),tag=data.slice(-10);
+   // new Pinkz, then standard AES ZIP
+   const tries=iter?[[Math.min(iter,2000000),'SHA-256']]:[[1000,'SHA-1']];
+   data=null;
+   for(const[n,h]of tries){
+    const k=await derive(pw,salt,n,h);
+    if(k.check[0]!==check[0]||k.check[1]!==check[1])continue;
+    if((await sign(k.mac,c)).every((b,j)=>b===tag[j])){data=await ctr(c,k.key);break}
+   }
+   if(!data)throw Error('Wrong password or damaged file');
+  }
+  if(method===8)data=await inflate(data,Math.min(usize,budget.left));
+  else if(method!==0)throw Error('This ZIP type is not supported');
+  if((budget.left-=data.length)<0)throw Error('The unlocked files are too large for this device');
+  if(crc&&crc32(data)!==crc)throw Error('File is damaged');
+  out.push({name:safeName(name),data});
+ }
+ if(!depth&&out.length===1&&out[0].name==='vault-payload.zip')return readZip(out[0].data,pw,1,budget);
+ return out;
+}
+
+/* ---- Saving ---- */
+let pending=null,zipBlob=null,files=[],note=$('msg'),buildId=0;
+const capOK=()=>{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem&&C.Plugins.Share)};
+let cleanTimer=0;
+async function capClean(){clearTimeout(cleanTimer);try{await window.Capacitor.Plugins.Filesystem.rmdir({path:'digiwall-out',directory:'CACHE',recursive:true})}catch{}}
+async function capSave(blob,name){
+ const{Filesystem,Share}=window.Capacitor.Plugins,CHUNK=262143; // multiple of 3 -> safe base64 chunks
+ await capClean();
+ const path='digiwall-out/'+Date.now()+'/'+name.replace(/[\\/:*?"<>|]/g,'_');
+ let first=true;
+ for(let o=0;first||o<blob.size;o+=CHUNK){
+  const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob.slice(o,o+CHUNK))});
+  const data=url.slice(url.indexOf(',')+1);
+  if(first){await Filesystem.writeFile({path,data,directory:'CACHE',recursive:true});first=false}
+  else await Filesystem.appendFile({path,data,directory:'CACHE'});
+ }
+ const{uri}=await Filesystem.getUri({path,directory:'CACHE'});
+ await Share.share({title:name,url:uri,dialogTitle:'Save '+name});
+ cleanTimer=setTimeout(capClean,300000); // plaintext copy is removed from cache after 5 minutes
+}
+function save(blob,name){
+ if(native){if(pending)return;pending=blob;native.createFile(name);return}
+ if(capOK()){const n=note;n.textContent='Preparing…';
+  capSave(blob,name).then(()=>{n.textContent='Pick where to save it (Files, Drive, etc.).'},e=>{n.textContent=/cancel/i.test(e&&e.message)?'Not saved.':'Could not save: '+(e&&e.message||e)});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function sendSave(){
+ let ok=!!pending;
+ const CHUNK=262143; // multiple of 3, so every base64 chunk is unpadded and safe to concatenate
+ for(let o=0;ok&&o<pending.size;o+=CHUNK){
+  const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(pending.slice(o,o+CHUNK))});
+  ok=native.write(url.slice(url.indexOf(',')+1));
+ }
+ native.close(ok);
+}
+function saveDone(ok){pending=null;note.textContent=ok?'Saved.':'Not saved.'}
+
+/* ---- Screens ---- */
+function reset(){buildId++;zipBlob=null;$('save').hidden=true}
+function total(){return files.reduce((s,f)=>s+f.data.length,0)}
+function render(){
+ $('count').textContent=files.length?files.length+' file(s), '+(total()/1048576).toFixed(1)+' MB':'';
+ $('clear').hidden=!files.length;
+ $('list').replaceChildren(...files.map((f,i)=>{
+  const d=document.createElement('div'),t=document.createElement('span'),x=document.createElement('button');d.className='file';
+  const m=document.createElement(f.url?'img':'i');if(f.url)m.src=f.url;else m.textContent=f.name.split('.').pop().toUpperCase();
+  t.textContent=f.name;x.textContent='Remove';
+  x.onclick=()=>{if(f.url)URL.revokeObjectURL(f.url);files.splice(i,1);reset();render()};
+  d.append(m,t,x);return d;
+ }));
+}
+const OK=/\.(jpe?g|png|webp|gif|avif|svg|bmp|tiff?|hei[cf]|ico|psd|xcf|ai|eps|raw|cr[23]|nef|arw|dng|orf|rw2|sr2|pef|mp3|aac|m4[abv]|og[gav]|opus|wma|amr|ac3|wav|flac|alac|aiff?|pcm|dsd|ape|wv|mp4|mov|webm|mkv|avi|wmv|flv|3gp|3g2|ts|mts|m2ts|vob|mpe?g|mxf|braw|r3d|ttf|otf|woff2?|eot|ttc|dfont|pfb|pfm|afm)$/i;
+$('addBtn').onclick=()=>$('pick').click();
+$('pick').onchange=async e=>{
+ const chosen=[...e.target.files];e.target.value='';let skipped=0,big=0;reset();
+ let sum=total();
+ for(const f of chosen){
+  if(!(OK.test(f.name)||/^(image|audio|video|font)\//.test(f.type))){skipped++;continue}
+  // FIX: size is checked BEFORE the file is read into memory
+  if(sum+f.size>=MAX_TOTAL){big++;continue}
+  try{
+   const data=new Uint8Array(await f.arrayBuffer());let name=f.name,n=1;
+   while(files.some(x=>x.name.toLowerCase()===name.toLowerCase()))name=f.name.replace(/(\.[^.]*)?$/,` (${++n})$1`);
+   files.push({name,data,url:f.type.startsWith('image/')?URL.createObjectURL(f):''});sum+=data.length;
+  }catch{skipped++}
+ }
+ render();
+ if(skipped)$('count').textContent+=`. ${skipped} skipped (unsupported type or not enough memory).`;
+ if(big)$('count').textContent+=`. ${big} skipped: one ZIP can hold about 300 MB. Make a second ZIP for the rest.`;
+};
+$('build').onclick=async()=>{
+ note=$('msg');reset();const pw=$('pw').value;
+ const problem=!AES_OK?'Encryption self-test failed. Locking is disabled.':!files.length?'Add a file first.':pw.length<8?'Use at least 8 characters.':new Set(pw).size<4?'This password is too easy to guess.':$('compat').checked&&pw.length<12?'Normal Tool mode needs at least 12 characters.':pw!==$('pw2').value?'Passwords do not match.':'';
+ if(problem)return note.textContent=problem;
+ // FIX: snapshot everything first, so edits while locking cannot corrupt the result
+ const id=buildId,snap=files.slice(),strong=!$('compat').checked,hideNames=$('hide').checked;
+ $('build').disabled=true;note.textContent='Locking your files…';
+ try{
+  let input=snap;
+  if(hideNames)input=[{name:'vault-payload.zip',data:new Uint8Array(await(await makeZip(snap)).arrayBuffer())}];
+  const blob=await makeZip(input,pw,strong);
+  if(id!==buildId)note.textContent='Something changed while locking. Press Create again.';
+  else{zipBlob=blob;$('save').hidden=false;note.textContent='Your ZIP is ready.'}
+ }catch(e){note.textContent='Could not create the ZIP: '+e.message}
+ $('build').disabled=!AES_OK;
+};
+['pw','pw2','compat','hide'].forEach(i=>$(i).addEventListener('input',reset));
+$('save').onclick=()=>{note=$('msg');zipBlob&&save(zipBlob,'digiwall-locked.zip')};
+$('gen').onclick=()=>{
+ const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?',max=256-256%c.length;let p='';
+ while(p.length<20){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<max)p+=c[b%c.length]}
+ $('pw').value=$('pw2').value=p;$('pw').type=$('pw2').type='text';$('show').textContent='Hide';reset();strength();
+};
+$('show').onclick=()=>{const s=$('pw').type==='password';$('pw').type=$('pw2').type=s?'text':'password';$('show').textContent=s?'Hide':'Show'};
+$('copy').onclick=async()=>{
+ const p=$('pw').value;if(!p)return;
+ try{
+  if(native)native.copy(p);else await navigator.clipboard.writeText(p);
+  if(!native)setTimeout(()=>{try{navigator.clipboard.writeText('').catch(()=>{})}catch{}},60000);
+  $('msg').textContent='Password copied. Clipboard clears in 60 seconds.';
+ }catch{$('msg').textContent='Could not copy. Press Show and copy it by hand.'}
+};
+$('open').onclick=async()=>{
+ const f=$('zip').files[0];if(!f)return $('umsg').textContent='Choose a ZIP file.';
+ note=$('umsg');const box=$('outList');clearOut();
+ if(!AES_OK)return note.textContent='Encryption self-test failed. Unlocking is disabled.';
+ $('open').disabled=true;note.textContent='Opening…';
+ try{
+  const got=await readZip(new Uint8Array(await f.arrayBuffer()),$('upw').value);
+  for(const g of got){
+   const row=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');row.className='out';
+   t.textContent=g.name;b.textContent='Save';b.onclick=()=>{note=$('umsg');save(new Blob([g.data]),g.name.split('/').pop())};
+   if(/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(g.name)){const m=document.createElement('img');m.src=URL.createObjectURL(new Blob([g.data]));thumbs.push(m.src);row.append(m)}
+   row.append(t,b);box.append(row);
+  }
+  if(got.length>1){const all=document.createElement('button');all.textContent='Save all (ZIP without password)';all.onclick=async()=>{note=$('umsg');try{save(await makeZip(got),'digiwall-files.zip')}catch(e){note.textContent=e.message}};box.prepend(all)}
+  box.hidden=!got.length;note.textContent=got.length+' file(s) unlocked.';$('upw').value='';
+ }catch(e){note.textContent=e.constructor===Error?e.message:'This ZIP file is damaged'}
+ $('open').disabled=false;
+};
+let thumbs=[];
+function clearOut(){thumbs.forEach(u=>URL.revokeObjectURL(u));thumbs=[];$('outList').replaceChildren();$('outList').hidden=true}
+function strength(){
+ const p=$('pw').value,k=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;
+ $('str').textContent=!p?'':p.length<8?'Too short':new Set(p).size<6?'Weak password':p.length>=16||p.length>=12&&k>=3?'Strong password':p.length>=10&&k>=2?'Medium password':'Weak password: make it longer';
+}
+function onLock(){
+ for(const i of ['pw','pw2','upw'])$(i).value='';
+ $('pw').type=$('pw2').type='password';$('show').textContent='Show';$('umsg').textContent='';clearOut();strength();
+}
+$('pw').addEventListener('input',strength);
+// auto-lock: if the app stays in the background for over 60 s, clear passwords and unlocked files
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)hiddenAt=Date.now();
+ else if(hiddenAt&&Date.now()-hiddenAt>60000){hiddenAt=0;onLock();if(capOK())capClean()}
+});
+$('clear').onclick=()=>{files.forEach(f=>f.url&&URL.revokeObjectURL(f.url));files=[];reset();render();$('msg').textContent=''};
+function route(){
+ const a=location.hash==='#about',u=$('tabUnlock').classList.contains('on');
+ $('aboutView').hidden=!a;$('lockView').hidden=a||u;$('unlockView').hidden=a||!u;
+ document.querySelector('nav').hidden=$('aboutBtn').hidden=a;document.body.classList.toggle('sub',a);scrollTo(0,0);
+}
+function tab(u){$('lockView').hidden=u;$('unlockView').hidden=!u;$('tabLock').classList.toggle('on',!u);$('tabUnlock').classList.toggle('on',u)}
+$('aboutBtn').onclick=()=>{location.hash='about'};$('back').onclick=()=>history.back();
+addEventListener('hashchange',route);
+// shows assets/developer.jpg when that file exists
+$('devImg').onload=()=>{$('devImg').hidden=false;$('devPh').hidden=true};
+$('devImg').src='developer.jpg';
+$('tabLock').onclick=()=>tab(false);$('tabUnlock').onclick=()=>tab(true);
+document.querySelectorAll('#aboutView .head').forEach(b=>b.onclick=()=>{
+ const open=b.getAttribute('aria-expanded')==='true';
+ b.setAttribute('aria-expanded',String(!open));$(b.getAttribute('aria-controls')).hidden=open;
+});
+/* ---- Developer links (leave a value empty to hide that link) ---- */
+const DEV={instagram:'realpushpam',x:'realpushpam',github:'',email:'pushpam010203@gmail.com'};
+(()=>{
+ const items=[
+  ['Instagram',DEV.instagram&&'https://instagram.com/'+encodeURIComponent(DEV.instagram)],
+  ['X',DEV.x&&'https://x.com/'+encodeURIComponent(DEV.x)],
+  ['GitHub',DEV.github&&'https://github.com/'+encodeURIComponent(DEV.github)],
+  ['Email',DEV.email&&'mailto:'+DEV.email]
+ ].filter(i=>i[1]);
+ $('links').replaceChildren(...items.map(([label,href])=>{
+  const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+ }));
+})();
+if(!AES_OK){$('build').disabled=true;$('open').disabled=true;$('msg').textContent='Encryption self-test failed. Locking and unlocking are disabled.'}
+</script></body></html>
