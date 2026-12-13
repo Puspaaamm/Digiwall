@@ -18,7 +18,6 @@ No account, no ads, no trackers.
 
 </div>
 
----
 ## Supported files
 
 **76 extensions** across images, audio, video and fonts.
